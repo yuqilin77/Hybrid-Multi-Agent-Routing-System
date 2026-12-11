@@ -1,0 +1,231 @@
+{
+  "actions": {
+    "accuracy": 1.0,
+    "passed": 15,
+    "total": 15,
+    "cases": [
+      {
+        "prompt": "What's the weather in Seattle tomorrow?",
+        "expected": [
+          "weather"
+        ],
+        "predicted": [
+          "weather"
+        ],
+        "pass": true
+      },
+      {
+        "prompt": "Recommend a good place to eat in Bellevue.",
+        "expected": [
+          "food"
+        ],
+        "predicted": [
+          "food"
+        ],
+        "pass": true
+      },
+      {
+        "prompt": "Add a dentist appointment to my calendar at 3pm Friday.",
+        "expected": [
+          "calendar"
+        ],
+        "predicted": [
+          "calendar"
+        ],
+        "pass": true
+      },
+      {
+        "prompt": "Check the weather in Boston and suggest a restaurant.",
+        "expected": [
+          "weather",
+          "food"
+        ],
+        "predicted": [
+          "weather",
+          "food"
+        ],
+        "pass": true
+      },
+      {
+        "prompt": "What's the forecast for tomorrow, and put a run on my calendar at 7am.",
+        "expected": [
+          "weather",
+          "calendar"
+        ],
+        "predicted": [
+          "weather",
+          "calendar"
+        ],
+        "pass": true
+      },
+      {
+        "prompt": "Weather in Chicago, recommend food based on it, and schedule dinner at 8pm.",
+        "expected": [
+          "weather",
+          "food",
+          "calendar"
+        ],
+        "predicted": [
+          "weather",
+          "food",
+          "calendar"
+        ],
+        "pass": true
+      },
+      {
+        "prompt": "Book a team meeting Monday at 10am and tell me the weather in NYC.",
+        "expected": [
+          "calendar",
+          "weather"
+        ],
+        "predicted": [
+          "calendar",
+          "weather"
+        ],
+        "pass": true
+      },
+      {
+        "prompt": "I'm hungry, what should I eat in Portland given the weather?",
+        "expected": [
+          "weather",
+          "food"
+        ],
+        "predicted": [
+          "weather",
+          "food"
+        ],
+        "pass": true
+      },
+      {
+        "prompt": "Is it raining in London?",
+        "expected": [
+          "weather"
+        ],
+        "predicted": [
+          "weather"
+        ],
+        "pass": true
+      },
+      {
+        "prompt": "Find me a cozy dinner spot for a cold night in Denver.",
+        "expected": [
+          "weather",
+          "food"
+        ],
+        "predicted": [
+          "weather",
+          "food"
+        ],
+        "pass": true
+      },
+      {
+        "prompt": "Remind me to call mom tonight at 9.",
+        "expected": [
+          "calendar"
+        ],
+        "predicted": [
+          "calendar"
+        ],
+        "pass": true
+      },
+      {
+        "prompt": "Tell me a joke.",
+        "expected": [],
+        "predicted": [],
+        "pass": true
+      },
+      {
+        "prompt": "What is the capital of France?",
+        "expected": [],
+        "predicted": [],
+        "pass": true
+      },
+      {
+        "prompt": "Weather in Austin and add lunch at noon to my calendar.",
+        "expected": [
+          "weather",
+          "calendar"
+        ],
+        "predicted": [
+          "weather",
+          "calendar"
+        ],
+        "pass": true
+      },
+      {
+        "prompt": "Suggest a restaurant in Miami and schedule the reservation for 7:30pm.",
+        "expected": [
+          "food",
+          "calendar"
+        ],
+        "predicted": [
+          "food",
+          "calendar"
+        ],
+        "pass": true
+      }
+    ]
+  },
+  "dates": {
+    "today": "2026-09-23",
+    "accuracy": 1.0,
+    "passed": 9,
+    "total": 9,
+    "cases": [
+      {
+        "prompt": "What's the weather in Seattle today?",
+        "expected": "2026-09-23",
+        "predicted": "2026-09-23",
+        "pass": true
+      },
+      {
+        "prompt": "Will it rain in Boston tomorrow?",
+        "expected": "2026-09-24",
+        "predicted": "2026-09-24",
+        "pass": true
+      },
+      {
+        "prompt": "What's the weather in Austin the day after tomorrow?",
+        "expected": "2026-09-25",
+        "predicted": "2026-09-25",
+        "pass": true
+      },
+      {
+        "prompt": "What will the weather be like in Chicago in 5 days?",
+        "expected": "2026-09-28",
+        "predicted": "2026-09-28",
+        "pass": true
+      },
+      {
+        "prompt": "What's the weather in Denver this Friday?",
+        "expected": "2026-09-25",
+        "predicted": "2026-09-25",
+        "pass": true
+      },
+      {
+        "prompt": "What's the weather in Miami on October 2?",
+        "expected": "2026-10-02",
+        "predicted": "2026-10-02",
+        "pass": true
+      },
+      {
+        "prompt": "Add dinner to my calendar tomorrow at 7pm.",
+        "expected": "2026-09-24 19:00:00",
+        "predicted": "2026-09-24 19:00",
+        "pass": true
+      },
+      {
+        "prompt": "Schedule a dentist appointment this Friday at 3pm.",
+        "expected": "2026-09-25 15:00:00",
+        "predicted": "2026-09-25 15:00",
+        "pass": true
+      },
+      {
+        "prompt": "Put a team meeting on my calendar on October 2 at 10am.",
+        "expected": "2026-10-02 10:00:00",
+        "predicted": "2026-10-02 10:00",
+        "pass": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+[
+  {"prompt": "What's the weather in Seattle today?", "days_ahead": 0},
+  {"prompt": "Will it rain in Boston tomorrow?", "days_ahead": 1},
+  {"prompt": "What's the weather in Austin the day after tomorrow?", "days_ahead": 2},
+  {"prompt": "What will the weather be like in Chicago in 5 days?", "days_ahead": 5},
+  {"prompt": "What's the weather in Denver this Friday?", "weekday": "Friday"},
+  {"prompt": "What's the weather in Miami on October 2?", "month_day": "10-02"},
+  {"prompt": "Add dinner to my calendar tomorrow at 7pm.", "action": "calendar", "days_ahead": 1, "time": "19:00"},
+  {"prompt": "Schedule a dentist appointment this Friday at 3pm.", "action": "calendar", "weekday": "Friday", "time": "15:00"},
+  {"prompt": "Put a team meeting on my calendar on October 2 at 10am.", "action": "calendar", "month_day": "10-02", "time": "10:00"}
+]

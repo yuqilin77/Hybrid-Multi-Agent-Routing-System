@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hybrid Multi-Agent Router - CS664</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; height: 100vh; margin: 0; background-color: #f4f7f6; }
+        .left-panel { flex: 1; padding: 40px; display: flex; flex-direction: column; background: #ffffff; border-right: 1px solid #e0e0e0; box-shadow: 2px 0 15px rgba(0,0,0,0.05); z-index: 10; }
+        .right-panel { flex: 1.2; padding: 40px; background-color: #0d1117; color: #56d364; display: flex; flex-direction: column; overflow-y: auto; }
+        
+        h2 { margin-top: 0; color: #24292f; font-weight: 600; }
+        .right-panel h2 { color: #c9d1d9; font-family: monospace; font-size: 1.2em; border-bottom: 1px solid #30363d; padding-bottom: 10px; margin-bottom: 20px;}
+        
+        .instruction { font-size: 0.95em; color: #57606a; margin-bottom: 20px; line-height: 1.5; }
+        
+        textarea { width: 100%; box-sizing: border-box; height: 120px; padding: 15px; font-size: 15px; border: 1px solid #d0d7de; border-radius: 6px; resize: none; outline: none; transition: border-color 0.2s; }
+        textarea:focus { border-color: #0969da; box-shadow: 0 0 0 3px rgba(9,105,218,0.3); }
+        
+        button { margin-top: 20px; padding: 12px 24px; font-size: 16px; font-weight: 600; background-color: #2da44e; color: white; border: none; border-radius: 6px; cursor: pointer; align-self: flex-start; transition: background-color 0.2s; }
+        button:hover { background-color: #2c974b; }
+        button:disabled { background-color: #94d3a2; cursor: not-allowed; }
+        
+        .result-section { margin-top: 40px; flex: 1; display: flex; flex-direction: column; }
+        #final-output { flex: 1; padding: 20px; background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 6px; font-size: 15px; line-height: 1.6; overflow-y: auto; color: #24292f;}
+        
+        #logs-output { font-family: 'Courier New', Courier, monospace; font-size: 14px; white-space: pre-wrap; line-height: 1.6; }
+        
+        .log-time { color: #8b949e; }
+        .log-action { color: #79c0ff; font-weight: bold; }
+        .log-json { color: #e5534b; }
+    </style>
+</head>
+<body>
+
+    <div class="left-panel">
+        <h2>Multi-Agent Orchestrator</h2>
+        <p class="instruction">
+            <strong>Track:</strong> LLMs and Applications <br>
+            <strong>Instruction:</strong> Try combining multiple intents. For example: <br>
+            <i>"Check the weather in Bellevue for tomorrow, recommend something to eat based on the weather, and add a dinner event to my calendar at 7 PM."</i>
+        </p>
+        
+        <textarea id="prompt-input" placeholder="Enter your complex instruction here..."></textarea>
+        <button id="submit-btn" onclick="sendRequest()">🚀 Dispatch Tasks</button>
+
+        <div class="result-section">
+            <h3 style="color: #24292f; font-size: 1.1em;">Final System Response</h3>
+            <div id="final-output">Waiting for input...</div>
+        </div>
+    </div>
+
+    <div class="right-panel">
+        <h2>> System Execution Logs_</h2>
+        <div id="logs-output"><span class="log-time">[System]</span> Awaiting router orchestration...</div>
+    </div>
+
+    <script>
+        function getTimestamp() {
+            const now = new Date();
+            return `[${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}:${now.getSeconds().toString().padStart(2, '0')}]`;
+        }
+
+        async function sendRequest() {
+            const prompt = document.getElementById("prompt-input").value;
+            const finalOutput = document.getElementById("final-output");
+            const logsOutput = document.getElementById("logs-output");
+            const btn = document.getElementById("submit-btn");
+
+            if (!prompt) { alert("Please enter an instruction."); return; }
+
+            // show loading state
+            btn.disabled = true;
+            btn.innerText = "⏳ Processing...";
+            finalOutput.innerHTML = "<span style='color: #57606a;'>Routing tasks and calling agents...</span>";
+            
+            logsOutput.innerHTML = `<span class="log-time">${getTimestamp()}</span> <span class="log-action">[API Call]</span> Initiating request to Router Orchestrator...\n`;
+
+            try {
+                const response = await fetch("/api/smart_agent", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ prompt: prompt })
+                });
+
+                let data;
+                try {
+                    data = await response.json();
+                } catch {
+                    data = { error: `Server error (HTTP ${response.status}).` };
+                }
+
+                if (response.ok) {
+                    // Router intents (use textContent so model output can't inject HTML)
+                    if (data.parsed_intents.length === 0) {
+                        logsOutput.innerHTML += `<span class="log-time">${getTimestamp()}</span> <span class="log-action">[Router]</span> No task found, handing to chat.\n\n`;
+                    } else {
+                        logsOutput.innerHTML += `<span class="log-time">${getTimestamp()}</span> <span class="log-action">[Router]</span> Intents parsed successfully.\n`;
+                        const intents = document.createElement("span");
+                        intents.className = "log-json";
+                        intents.textContent = JSON.stringify(data.parsed_intents, null, 2);
+                        logsOutput.appendChild(intents);
+                        logsOutput.appendChild(document.createTextNode("\n\n"));
+                    }
+
+                    data.execution_logs.forEach(log => {
+                        logsOutput.appendChild(document.createTextNode(`${getTimestamp()} ${log}\n`));
+                    });
+                    logsOutput.innerHTML += `\n<span class="log-time">${getTimestamp()}</span> <span class="log-action">[System]</span> All tasks completed.`;
+
+                    // show each agent's result
+                    finalOutput.innerHTML = "";
+                    data.final_response.forEach(res => {
+                        const row = document.createElement("div");
+                        row.style.marginBottom = "10px";
+                        row.textContent = res;
+                        finalOutput.appendChild(row);
+                    });
+                } else {
+                    // The error text can include the model API's message, so never render it as HTML.
+                    const message = document.createElement("span");
+                    message.style.color = "red";
+                    message.textContent = `Execution Error: ${data.error}`;
+                    finalOutput.innerHTML = "";
+                    finalOutput.appendChild(message);
+
+                    logsOutput.innerHTML += `<span class="log-time">${getTimestamp()}</span> `;
+                    const logLine = document.createElement("span");
+                    logLine.style.color = "red";
+                    logLine.textContent = `[Error] ${data.error}\n`;
+                    logsOutput.appendChild(logLine);
+                }
+            } catch (err) {
+                finalOutput.innerHTML = `<span style="color:red">Network Error. Check console.</span>`;
+                logsOutput.innerHTML += `<span class="log-time">${getTimestamp()}</span> <span style="color:red">[Fatal] Connection refused or timed out.</span>\n`;
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "🚀 Dispatch Tasks";
+                // keep the newest log in view
+                document.querySelector('.right-panel').scrollTop = document.querySelector('.right-panel').scrollHeight;
+            }
+        }
+    </script>
+</body>
+</html>

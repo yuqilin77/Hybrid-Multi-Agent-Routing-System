@@ -1,0 +1,17 @@
+[
+  {"prompt": "What's the weather in Seattle tomorrow?", "expected": ["weather"]},
+  {"prompt": "Recommend a good place to eat in Bellevue.", "expected": ["food"]},
+  {"prompt": "Add a dentist appointment to my calendar at 3pm Friday.", "expected": ["calendar"]},
+  {"prompt": "Check the weather in Boston and suggest a restaurant.", "expected": ["weather", "food"]},
+  {"prompt": "What's the forecast for tomorrow, and put a run on my calendar at 7am.", "expected": ["weather", "calendar"]},
+  {"prompt": "Weather in Chicago, recommend food based on it, and schedule dinner at 8pm.", "expected": ["weather", "food", "calendar"]},
+  {"prompt": "Book a team meeting Monday at 10am and tell me the weather in NYC.", "expected": ["calendar", "weather"]},
+  {"prompt": "I'm hungry, what should I eat in Portland given the weather?", "expected": ["weather", "food"]},
+  {"prompt": "Is it raining in London?", "expected": ["weather"]},
+  {"prompt": "Find me a cozy dinner spot for a cold night in Denver.", "expected": ["weather", "food"]},
+  {"prompt": "Remind me to call mom tonight at 9.", "expected": ["calendar"]},
+  {"prompt": "Tell me a joke.", "expected": []},
+  {"prompt": "What is the capital of France?", "expected": []},
+  {"prompt": "Weather in Austin and add lunch at noon to my calendar.", "expected": ["weather", "calendar"]},
+  {"prompt": "Suggest a restaurant in Miami and schedule the reservation for 7:30pm.", "expected": ["food", "calendar"]}
+]
